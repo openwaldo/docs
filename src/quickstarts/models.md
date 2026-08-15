@@ -226,6 +226,19 @@ base:
   origin_sha256: <origin-bom-sha256>
 ```
 
+A compose can also acquire a supported external origin directly through the
+same verified importer as `model pull`:
+
+```yaml
+base:
+  source: huggingface://organization/model@0123456789abcdef0123456789abcdef01234567
+```
+
+Direct sources must pin an immutable commit. With `base.source`, omit
+`architecture` to inherit the verified source architecture, or include it as
+an exact assertion. WALDO keeps the acquired origin in a hidden reusable cache;
+it does not create another visible model entry for the base.
+
 Compose files deliberately omit machine-local framework choices. The same file
 can use MLX, PyTorch, or TorchTitan according to `model.backend` on the host.
 
@@ -277,7 +290,7 @@ models perform raw causal continuation and carry no chat template; they are not
 instruction-tuned assistants. Interactive mode supports `/clear`, `/help`, and
 `/exit`.
 
-## 9. Alternative: start from open weights
+## 9. Alternative: import open weights explicitly
 
 Instead of initializing blank weights, pull a compatible Hugging Face
 Safetensors model:
@@ -299,6 +312,11 @@ precision, and records `ORIGIN-BOM.json`. Private or gated repositories use
 Current pull support is intentionally narrow: standard bias-free Llama weights
 using the OpenWALDO byte tokenizer and F32, F16, or BF16 tensors. Incompatible
 models fail before publication rather than being silently converted.
+
+Use explicit `model pull` when the base should have its own name and be
+inspectable with `model summary`. Use compose `base.source` when the external
+model is only an origin for that compose. Both paths use the same compatibility
+checks and preserve the same origin BOM.
 
 ## 10. Export a release
 
