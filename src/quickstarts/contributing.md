@@ -127,9 +127,14 @@ $ waldo index ingest ./acquired-data community/example \
     --source-category public-dataset
 ```
 
-WALDO maps and deduplicates records, packs canonical schema-1 Parquet, audits
+WALDO maps and deduplicates records, flags email-shaped strings without
+changing the text, packs canonical schema-2 Parquet, audits
 every new shard, publishes objects in parallel, verifies their remote hashes,
 purges successful staging copies, and writes a small contribution overlay.
+
+Each schema-2 row carries an `email_addresses` boolean. The manifest pins the
+detector identity and flagged-row counts. Existing schema-1 corpora remain
+valid and are upgraded only by an explicit rebuild.
 
 The command deliberately does **not** modify the Git checkout. Its final output
 names a contribution directory and every proposed write/removal.
