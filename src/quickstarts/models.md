@@ -239,6 +239,28 @@ Direct sources must pin an immutable commit. With `base.source`, omit
 an exact assertion. WALDO keeps the acquired origin in a hidden reusable cache;
 it does not create another visible model entry for the base.
 
+The three initialization choices are:
+
+| Declaration | Initial weights | Architecture |
+| --- | --- | --- |
+| no `base` | Newly initialized | Required in the compose. |
+| `base.model` | Origin of a named managed model | Required and must match exactly. |
+| `base.source` | Acquired external origin | Inherited when omitted; an exact assertion when present. |
+
+`base.model` and `base.source` cannot be combined. An optional
+`base.origin_sha256` makes either form fail unless the canonical origin BOM has
+that exact hash. For a direct Hugging Face base, forecasting downloads only
+configuration and tokenizer metadata; training downloads and verifies the full
+origin. Private or gated repositories use `HF_TOKEN` or the standard Hugging
+Face token file.
+
+Direct origins are cached beneath `<model.root>/.origins`, do not appear in
+`model list`, and retain full `ORIGIN-BOM.json` provenance in the destination.
+Current support is the same intentionally narrow subset as `model pull`:
+standard bias-free Llama Safetensors using `OpenWALDOByteTokenizer` with
+vocabulary size 259 and F32, F16, or BF16 tensors. Unsupported models fail
+before the destination is published.
+
 Compose files deliberately omit machine-local framework choices. The same file
 can use MLX, PyTorch, or TorchTitan according to `model.backend` on the host.
 
