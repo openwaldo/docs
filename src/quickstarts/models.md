@@ -206,11 +206,13 @@ stages:
 
 Unified exclusions are ORed: the example removes a row if any schema-2 content
 flag is true or its normalized license matches either pattern. The versioned
-detectors run automatically during ingestion and never change the text. A
-selection containing older, unassessed schema-1 shards fails closed when any
-content-assessment filter is requested; rebuild only the affected corpora to
-schema 2. The older nested license include/exclude syntax remains accepted but
-cannot be mixed with unified license exclusions in one filter.
+detectors run automatically during ingestion and never change the text. For
+older schema-1 shards, WALDO warns and retains unassessed rows because the
+assessment facts are unavailable; it still applies every other filter and
+applies the assessment exclusions normally to schema-2 rows. Rebuild affected
+corpora for complete enforcement. The older nested license include/exclude
+syntax remains accepted but cannot be mixed with unified license exclusions in
+one filter.
 
 `main_content: true` is a direct requirement, not another exclusion. Rows from
 older canonical schemas default to main content for compatibility. A corpus
