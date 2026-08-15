@@ -187,6 +187,8 @@ stages:
     filter:
       exclude:
         email_addresses: true
+        repetitive_content: true
+        boilerplate_content: true
         licenses: [CC-BY-NC-*, LicenseRef-Restricted-*]
     corpora:
       - core/common-pile/public-domain-review
@@ -201,13 +203,13 @@ stages:
       evaluate_every: 100
 ```
 
-Unified exclusions are ORed: the example removes a row if its schema-2
-email-address flag is true or its normalized license matches either pattern.
-Email detection occurs automatically during ingestion and never changes the
-text. A selection containing older, unassessed schema-1 shards fails closed
-when `email_addresses` filtering is requested; rebuild only the affected
-corpora to schema 2. The older nested license include/exclude syntax remains
-accepted but cannot be mixed with unified license exclusions in one filter.
+Unified exclusions are ORed: the example removes a row if any schema-2 content
+flag is true or its normalized license matches either pattern. The versioned
+detectors run automatically during ingestion and never change the text. A
+selection containing older, unassessed schema-1 shards fails closed when any
+content-assessment filter is requested; rebuild only the affected corpora to
+schema 2. The older nested license include/exclude syntax remains accepted but
+cannot be mixed with unified license exclusions in one filter.
 
 Forecast the complete declared plan, then run it:
 
