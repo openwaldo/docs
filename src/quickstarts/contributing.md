@@ -133,7 +133,9 @@ every new shard, publishes objects in parallel, verifies their remote hashes,
 purges successful staging copies, and writes a small contribution overlay.
 
 Each schema-2 row carries `email_addresses`, `repetitive_content`, and
-`boilerplate_content` booleans. The manifest pins every detector identity and
+`boilerplate_content` booleans plus a `main_content` classification. The
+classification defaults to true; structured recipes may derive it from one
+source field so auxiliary records remain available but selectable. The manifest pins every detector identity and
 flagged-row count. Existing schema-1 corpora remain valid and are upgraded only
 by an explicit rebuild.
 

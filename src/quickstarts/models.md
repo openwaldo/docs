@@ -185,6 +185,7 @@ stages:
     type: pre-training
     objective: causal-language-modeling
     filter:
+      main_content: true
       exclude:
         email_addresses: true
         repetitive_content: true
@@ -210,6 +211,11 @@ selection containing older, unassessed schema-1 shards fails closed when any
 content-assessment filter is requested; rebuild only the affected corpora to
 schema 2. The older nested license include/exclude syntax remains accepted but
 cannot be mixed with unified license exclusions in one filter.
+
+`main_content: true` is a direct requirement, not another exclusion. Rows from
+older canonical schemas default to main content for compatibility. A corpus
+that distinguishes primary and auxiliary records must be rebuilt with the
+recipe classification before the filter can remove its auxiliary rows.
 
 Forecast the complete declared plan, then run it:
 
