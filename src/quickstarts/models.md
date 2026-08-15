@@ -134,9 +134,11 @@ $ waldo model train license-reviewed-10m \
     --epochs 1
 ```
 
-The same rule applies to a compose: put only reviewed paths in each stage's
-`corpora` list. Do not select a broad parent path unless every license beneath
-it is allowed by your training policy.
+The same rule applies to a compose. Prefer reviewed paths, and declare an
+auditable record filter when a selected corpus contains mixed licenses. A
+stage-wide filter applies to every selected corpus; a corpus-local filter can
+only narrow it further. WALDO pins the effective filter in the run's corpus
+BOM and applies it before held-out selection and training shuffle.
 
 ## 5. Select a real backend
 
@@ -182,10 +184,13 @@ stages:
   - name: pretrain
     type: pre-training
     objective: causal-language-modeling
+    filter:
+      licenses:
+        include: [CC-BY-SA-4.0]
     corpora:
       - core/common-pile/public-domain-review
     parameters:
-      profile: causal-pretrain-v1
+      profile: causal-pretrain-shuffled
       steps: 1000
       batch_size: 1
       sequence_length: 256
@@ -199,7 +204,7 @@ Forecast the complete declared plan, then run it:
 
 ```console
 $ waldo model forecast ./model.yaml
-$ waldo model compose quickstart-compose ./model.yaml
+$ waldo model train quickstart-compose ./model.yaml
 $ waldo model summary quickstart-compose
 $ waldo model bom quickstart-compose ./quickstart-compose-bom.json
 ```
@@ -223,6 +228,16 @@ base:
 
 Compose files deliberately omit machine-local framework choices. The same file
 can use MLX, PyTorch, or TorchTitan according to `model.backend` on the host.
+
+The available causal-pretraining profiles describe corpus behavior rather than
+model architecture:
+
+- `causal-pretrain-shuffled` performs one bounded deterministic shuffle;
+- `causal-pretrain-balanced` gives selected corpora equal token exposure;
+- `causal-pretrain-weighted` uses a `weight` beside every configured corpus
+  path.
+
+The former numbered profile names remain accepted only as deprecated aliases.
 
 ## 7. Direct training by corpus
 
@@ -319,8 +334,8 @@ BOM.
 | Estimate hardware and duration | `waldo model forecast <selection>` |
 | Start blank | `waldo model init <name> --preset 10m` |
 | Start from compatible weights | `waldo model pull <name> <source>` |
-| Train one or more selections | `waldo model train <name> <paths...>` |
-| Run the recommended reproducible plan | `waldo model compose <name> <file>` |
+| Train one or more corpus selections | `waldo model train <name> <paths...>` |
+| Run the recommended reproducible plan | `waldo model train <name> <compose-file>` |
 | Inspect lineage | `waldo model summary <name>` / `waldo model bom <name>` |
 | Generate | `waldo model chat <name> [prompt]` |
 | Publish | `waldo model export <name> <directory>` |
