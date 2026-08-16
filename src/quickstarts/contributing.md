@@ -127,16 +127,20 @@ $ waldo index ingest ./acquired-data community/example \
     --source-category public-dataset
 ```
 
-WALDO maps and deduplicates records, assesses email-shaped strings, repeated
-token sequences, and structural boilerplate without changing the text, packs canonical schema-2 Parquet, audits
+WALDO first applies its mandatory, corpus-neutral privacy policy: names and
+public attribution remain, while email addresses, IP addresses, phone numbers,
+mail-routing headers, and high-confidence credentials are removed or replaced.
+It then hashes, deduplicates, measures, and assesses the redacted records, packs canonical schema-2 Parquet, audits
 every new shard, publishes objects in parallel, verifies their remote hashes,
 purges successful staging copies, and writes a small contribution overlay.
 
-Each schema-2 row carries `email_addresses`, `repetitive_content`, and
-`boilerplate_content` booleans plus a `main_content` classification. The
+Current schema-2 rows carry versioned redaction counts, the historical
+`email_addresses` assessment (required to remain false), `repetitive_content`
+and `boilerplate_content` booleans, plus a `main_content` classification. The
 classification defaults to true; structured recipes may derive it from one
 source field so auxiliary records remain available but selectable. The manifest pins every detector identity and
-flagged-row count. Existing schema-1 corpora remain valid and are upgraded only
+flagged-row count, privacy policy, and aggregate redaction counts. Existing
+schema-1 and earlier schema-2 corpora remain valid but gain the privacy guarantee only
 by an explicit rebuild.
 
 The command deliberately does **not** modify the Git checkout. Its final output

@@ -187,7 +187,6 @@ stages:
     filter:
       main_content: true
       exclude:
-        email_addresses: true
         repetitive_content: true
         boilerplate_content: true
         licenses: [CC-BY-NC-*, LicenseRef-Restricted-*]
@@ -204,9 +203,10 @@ stages:
       evaluate_every: 100
 ```
 
-Unified exclusions are ORed: the example removes a row if any schema-2 content
-flag is true or its normalized license matches either pattern. The versioned
-detectors run automatically during ingestion and never change the text. For
+Unified exclusions are ORed: the example removes a row if either selected
+schema-2 quality flag is true or its normalized license matches either pattern.
+Email addresses are not a model-time exclusion: current ingestion removes them
+from every corpus before canonical identity and records redaction evidence. For
 older schema-1 shards, WALDO warns and retains unassessed rows because the
 assessment facts are unavailable; it still applies every other filter and
 applies the assessment exclusions normally to schema-2 rows. Rebuild affected
