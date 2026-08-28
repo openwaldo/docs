@@ -1,7 +1,7 @@
 [book]
-title = "The OpenWALDO Book"
+title = "OpenWALDO Quickstarts"
 authors = ["OpenWALDO Project contributors"]
-description = "Build, inspect, verify, and use auditable AI training data with OpenWALDO."
+description = "Train with OpenWALDO and contribute auditable training data."
 language = "en"
 multilingual = false
 src = "src"
@@ -22,4 +22,3 @@ level = 1
 
 [output.html.search]
 enable = true
-

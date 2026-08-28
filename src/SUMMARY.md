@@ -1,4 +1,4 @@
 # OpenWALDO Quickstarts
 
-- [Training Quickstart](quickstarts/models.md)
+- [Training Quickstart](quickstarts/training.md)
 - [Contributor Quickstart](quickstarts/contributing.md)

@@ -13,6 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "src"
 SUMMARY = SOURCE / "SUMMARY.md"
 LINK = re.compile(r"(?<!!)\[[^]]*\]\(([^)]+)\)")
+OBSOLETE = re.compile(
+    r"waldo index update|--rebuild-shards|"
+    r"waldo index ingest .*recipe\.ya?ml|--replace"
+)
 
 
 def local_target(source: Path, raw: str) -> Path | None:
@@ -35,6 +39,11 @@ def main() -> int:
 
     for page in pages:
         text = page.read_text(encoding="utf-8")
+        for match in OBSOLETE.finditer(text):
+            line = text.count("\n", 0, match.start()) + 1
+            problems.append(
+                f"{page.relative_to(ROOT)}:{line}: obsolete command or flag {match.group(0)}"
+            )
         for line, content in enumerate(text.splitlines(), 1):
             if content.endswith((" ", "\t")):
                 problems.append(f"{page.relative_to(ROOT)}:{line}: trailing whitespace")

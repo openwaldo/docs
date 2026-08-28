@@ -3,7 +3,7 @@ VENV := .venv
 VENV_PYTHON := $(VENV)/bin/python3
 PDF_PYTHON ?= $(VENV_PYTHON)
 
-.PHONY: check setup html pdf model-guide contributor-guide quickstarts all build serve clean
+.PHONY: check setup html pdf training-guide contributor-guide quickstarts all build serve clean
 
 check:
 	python3 scripts/check-links.py
@@ -19,15 +19,15 @@ setup: $(VENV)/.ready
 html: check
 	$(PYTHON) scripts/build_guides.py html
 
-model-guide: check
+training-guide: check
 	@if ! $(PDF_PYTHON) -c 'import reportlab' >/dev/null 2>&1; then $(MAKE) setup; fi
-	$(PDF_PYTHON) scripts/build_guides.py model-guide
+	$(PDF_PYTHON) scripts/build_guides.py training-guide
 
 contributor-guide: check
 	@if ! $(PDF_PYTHON) -c 'import reportlab' >/dev/null 2>&1; then $(MAKE) setup; fi
 	$(PDF_PYTHON) scripts/build_guides.py contributor-guide
 
-pdf: model-guide contributor-guide
+pdf: training-guide contributor-guide
 
 quickstarts: html pdf
 

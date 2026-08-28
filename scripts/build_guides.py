@@ -354,7 +354,7 @@ def build_html() -> Path:
     assets.mkdir()
     (assets / "quickstarts.css").write_text(CSS, encoding="utf-8")
     index = destination / "index.html"
-    index.write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=quickstarts/models.html"><title>OpenWALDO Quickstarts</title><a href="quickstarts/models.html">Open the training quickstart</a>', encoding="utf-8")
+    index.write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=quickstarts/training.html"><title>OpenWALDO Quickstarts</title><a href="quickstarts/training.html">Open the training quickstart</a>', encoding="utf-8")
     return index
 
 
@@ -555,19 +555,19 @@ def build_pdf(
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("format", choices=("html", "model-guide", "contributor-guide", "quickstarts"))
+    parser.add_argument("format", choices=("html", "training-guide", "contributor-guide", "quickstarts"))
     args = parser.parse_args()
     if args.format == "html":
         print(f"wrote HTML quickstarts: {build_html()}")
-    if args.format in {"model-guide", "quickstarts"}:
-        model_path = SOURCE / "quickstarts" / "models.md"
+    if args.format in {"training-guide", "quickstarts"}:
+        training_path = SOURCE / "quickstarts" / "training.md"
         result = build_pdf(
-            [("Training Quickstart", model_path)],
-            OUTPUT / "pdf" / "openwaldo-model-quickstart.pdf",
+            [("Training Quickstart", training_path)],
+            OUTPUT / "pdf" / "openwaldo-training-quickstart.pdf",
             "OpenWALDO Training Quickstart",
             "Use open weights or build a provenance-linked model from scratch",
         )
-        print(f"wrote model quickstart PDF: {result}")
+        print(f"wrote training quickstart PDF: {result}")
     if args.format in {"contributor-guide", "quickstarts"}:
         contributor_path = SOURCE / "quickstarts" / "contributing.md"
         result = build_pdf(
