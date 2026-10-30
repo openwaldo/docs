@@ -3,14 +3,14 @@
 After a complete real training run:
 
 ```
-waldo model chat canary
+waldo model chat tiny-shakespeare
 ```
 
 Model release export requires provider disclosure facts:
 
 ```
 waldo config set disclosure.provider ./provider.json
-waldo model export canary ./canary-hf --format huggingface
+waldo model export tiny-shakespeare ./tiny-shakespeare-hf --format huggingface
 ```
 
 Available formats are `waldo`, `huggingface`, `mlx`, `gguf`, and `ollama`.

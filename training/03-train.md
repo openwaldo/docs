@@ -1,9 +1,9 @@
 # Train and inspect
 
 ```
-waldo model train canary ./composes/0000-canary.yaml
-waldo model summary canary
-waldo model bom canary ./canary-bom.json
+waldo model train tiny-shakespeare ./composes/0001-tiny-shakespeare/compose.yaml
+waldo model summary tiny-shakespeare
+waldo model bom tiny-shakespeare ./tiny-shakespeare-bom.json
 ```
 
 Add `--audit` to the training command when WALDO must also verify shard
@@ -15,5 +15,5 @@ observations, checkpoints, evaluation, and output hashes.
 Continue an interrupted run from verified state:
 
 ```
-waldo model continue canary
+waldo model continue tiny-shakespeare
 ```
