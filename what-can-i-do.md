@@ -35,6 +35,11 @@ The reference composes teach and test the training process. They are not model
 quality promises, and a forecast that fits in memory may still take longer or
 cost more than you want.
 
+In [one Google Colab run](https://github.com/openwaldo/waldo/issues/67#issuecomment-8225672597),
+training `0001-tiny-shakespeare` with PyTorch on a single NVIDIA Tesla T4
+(15 GiB) took 46 minutes 43 seconds. This included all 5,000 steps,
+evaluation, and checkpointing.
+
 ## Choose the next step
 
 - [Contribute documentation, code, or corpus work](contributing/README.md)
