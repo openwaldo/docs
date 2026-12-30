@@ -31,11 +31,8 @@ WALDO uses MLX. On Linux, it can use PyTorch on CPU, NVIDIA CUDA, or AMD ROCm.
 TorchTitan supports single-node and multi-node NVIDIA GPU training. WALDO never
 silently substitutes simulated training for a real run.
 
-On macOS, the MLX worker resolves `python3` from your PATH. If your system
-python is not the interpreter that has MLX installed, `status` will detect MLX
-and report READY, but training fails with `ModuleNotFoundError: No module named
-'mlx'`. Put the interpreter that has MLX first on PATH before running a
-compose: `export PATH=/path/to/python-with-mlx/bin:$PATH`. If WALDO can't import MLX, activate the environment where you installed it and run `waldo status` again. Use the same shell for training.
+On macOS, if WALDO can't import MLX, activate the environment where you
+installed it and run `waldo status` again. Use the same shell for training.
 
 The reference composes teach and test the training process. They are not model
 quality promises, and a forecast that fits in memory may still take longer or
