@@ -37,24 +37,23 @@ waldo index ingest ./waldo-local/example.txt \
 
 ## Run local ingestion
 
-Check whether you already have a publication lookaside configured:
+Use a separate configuration for the local lookaside. The parentheses run
+these commands in a subshell, so your usual configuration stays in effect
+afterward, even if ingestion fails.
 
 ```
-waldo config get lookaside
-```
-
-Record that value if it is set. Then select a local lookaside and run the same
-ingestion without `--dry-run`:
-
-```
-waldo config set lookaside "file://$PWD/waldo-local/lookaside"
-waldo index ingest ./waldo-local/example.txt \
-  ./waldo-local/index/community/local-example \
-  --title 'Local ingestion example' \
-  --license CC0-1.0 \
-  --source https://example.invalid/openwaldo-local-example \
-  --source-category public-dataset \
-  --language en
+(
+  set -e
+  export WALDO_CONFIG="$PWD/waldo-local/config.json"
+  waldo config set lookaside "file://$PWD/waldo-local/lookaside"
+  waldo index ingest ./waldo-local/example.txt \
+    ./waldo-local/index/community/local-example \
+    --title 'Local ingestion example' \
+    --license CC0-1.0 \
+    --source https://example.invalid/openwaldo-local-example \
+    --source-category public-dataset \
+    --language en
+)
 ```
 
 WALDO converts the record to canonical Parquet, audits it, publishes it to the
@@ -71,14 +70,7 @@ waldo index verify ./waldo-local/index/community/local-example --objects
 waldo index bom ./waldo-local/index/community/local-example
 ```
 
-If the lookaside was previously unset, restore the default:
-
-```
-waldo config unset lookaside
-```
-
-If it was set, restore the recorded value instead. The `waldo-local` directory
-can be removed when you no longer need the exercise.
+Remove the `waldo-local` directory when you no longer need the exercise.
 
 ## Prepare a real contribution
 
